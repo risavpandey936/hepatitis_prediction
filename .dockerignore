@@ -1,0 +1,15 @@
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+venv/
+env/
+.env/
+evaluate.py
+train.py
+metrics.json
+model_report.md
+.git/
+.gitignore
+.vscode/
+.idea/

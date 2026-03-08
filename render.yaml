@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: hepatitis-prediction-app
+    env: docker
+    region: oregon # or frankfurt, ohio
+    plan: free # Change to 'starter' or 'pro' for guaranteed memory/CPU scaling
+    branch: main
+    dockerFilePath: ./Dockerfile
+    healthCheckPath: /_stcore/health
+    
+    # Enable automatic deployments upon pushing to GitHub
+    autoDeploy: true
+    
+    envVars:
+      # Explicitly set the port to match Streamlit default for Docker binding
+      - key: PORT
+        value: 8501
+      - key: PYTHON_VERSION
+        value: 3.10.12 # Matches the Docker environment
